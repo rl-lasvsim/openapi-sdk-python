@@ -32,6 +32,8 @@ def test_process_task_copy_record(client: Client, task_record_ids: Tuple[int, in
     # Test copying record
     res = client.process_task.copy_record(task_id, record_id)
     assert res.new_record_id != 0, "copied record ID should not be zero"
+    # 场景名称应随复制结果一并返回（服务端 > /sim_task/v2/record/copy 新增 scen_name）
+    assert hasattr(res, "scen_name"), "CopyRecordRes should carry scen_name"
 
     # Verify the copied record exists
     records = client.process_task.get_task_record_ids(task_id)

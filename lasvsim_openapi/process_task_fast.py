@@ -30,7 +30,7 @@ class ProcessTaskFast:
             APIError: If the request fails
         """
         return self.http_client.post(
-            "/openapi/process_task/v2/record/copy",
+            "/openapi/sim_task/v2/record/copy",
             {"task_id": task_id, "record_id": record_id},
         )
 
@@ -48,7 +48,7 @@ class ProcessTaskFast:
             APIError: If the request fails
         """        
         return self.http_client.post(
-            "/openapi/process_task/v2/record/scenario/get",
+            "/openapi/sim_task/v2/record/scenario/get",
             {"task_id": task_id, "record_id": record_id},
         )
 
@@ -66,7 +66,7 @@ class ProcessTaskFast:
         """
         
         return self.http_client.post(
-            "/openapi/process_task/v2/record/id_list",
+            "/openapi/sim_task/v2/record/id_list",
             {"task_id": task_id},
         )
 
@@ -101,6 +101,6 @@ class ProcessTaskFast:
         }
         
         return self.http_client.post(
-            "/openapi/process_task/v2/task/create",
+            "/openapi/sim_task/v2/task/create",
             payload,
         )

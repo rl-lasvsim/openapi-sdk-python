@@ -2,7 +2,7 @@
 Process task model module for the lasvsim API.
 """
 from typing import List, Optional
-from dataclasses import dataclass, field
+from dataclasses import dataclass, fields, field
 
 
 @dataclass
@@ -28,19 +28,23 @@ class CopyRecordRes:
     sim_record_id: str = ""
     scen_id: str = ""
     scen_ver: str = ""
+    scen_name: str = ""
     new_record_id: int = 0
     
-    def __init__(self, sim_record_id: str = "", scen_id: str = "", scen_ver: str = "", new_record_id: int = 0):
+    def __init__(self, sim_record_id: str = "", scen_id: str = "", scen_ver: str = "", scen_name: str = "", new_record_id: int = 0):
         self.sim_record_id = sim_record_id
         self.scen_id = scen_id
         self.scen_ver = scen_ver
+        self.scen_name = scen_name
         self.new_record_id = new_record_id
 
     @classmethod
     def from_dict(cls, data: dict = None):
         if data is None:
             return None
-        return cls(**data)
+        # 忽略服务端新增的未知字段，避免版本错配时直接抛 TypeError
+        known = {f.name for f in fields(cls)}
+        return cls(**{k: v for k, v in data.items() if k in known})
 
 
 @dataclass
